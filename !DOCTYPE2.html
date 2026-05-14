@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iara Vicentini | Portafolio 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #F8BBD0;
+            --olive: #C5E1A5;
+            --brown: #3E2723;
+            --cream: #FFFDE7;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--brown);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3 {
+            font-family: 'Archivo Black', sans-serif;
+            text-transform: uppercase;
+            line-height: 0.9;
+        }
+        .bg-pink-custom { background-color: var(--pink); }
+        .bg-olive-custom { background-color: var(--olive); }
+        .bg-brown-custom { background-color: var(--brown); }
+        .text-brown-custom { color: var(--brown); }
+        .border-brown-custom { border-color: var(--brown); }
+        
+        .text-tiny {
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+        
+        .card-rounded {
+            border-radius: 2rem;
+        }
+        
+        .btn-pill {
+            border-radius: 9999px;
+            padding: 0.5rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .btn-pill:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        
+        
+
+        /* Estilos del Chatbot */
+        #chat-widget {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 50;
+        }
+        #chat-modal {
+            display: none;
+            flex-direction: column;
+            width: 350px;
+            height: 500px;
+            max-height: 80vh;
+            max-width: calc(100vw - 48px);
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            border: 1px solid var(--pink);
+        }
+        .chat-message {
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            line-height: 1.4;
+            max-width: 85%;
+            word-wrap: break-word;
+        }
+        .chat-user {
+            background-color: var(--olive);
+            color: var(--brown);
+            align-self: flex-end;
+            border-bottom-right-radius: 0.25rem;
+        }
+        .chat-bot {
+            background-color: #f3f4f6;
+            color: var(--brown);
+            align-self: flex-start;
+            border-bottom-left-radius: 0.25rem;
+        }
+        .typing-indicator {
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: var(--brown);
+            animation: typing 1.4s infinite ease-in-out both;
+            margin: 0 2px;
+        }
+        .typing-indicator:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="bg-pink-custom min-h-screen flex flex-col justify-center p-6 md:p-12">
+       
+            <div>
+                <p class="text-tiny mb-4">Ingeniería Industrial & Estrategia Circular</p>
+                <h1 class="text-6xl md:text-8xl mb-6">IARA<br>VICENTINI</h1>
+                
+                <div class="bg-white/60 p-4 border-l-4 border-pink-400 rounded-r-2xl max-w-md mb-8 shadow-sm">
+                    <p class="text-base md:text-lg italic font-serif text-brown-custom font-medium">
+                        Si tuviera que definirme en una frase, diría que me apasiona conectar los puntos.
+                    </p>
+                </div>
+
+                <a href="https://wa.me/5493517881304" target="_blank" class="bg-brown-custom text-white btn-pill inline-block text-tiny">Hablemos</a>
+            
+        </div>
+    </section>
+
+    <!-- ACERCA DE -->
+    <section class="p-6 md:p-12">
+        <div class="max-w-6xl mx-auto">
+            <div class="bg-white card-rounded p-10 md:p-20 shadow-sm border border-pink-200">
+                <p class="text-tiny text-pink-400 mb-6 font-bold">Acerca de</p>
+                <h2 class="text-4xl md:text-5xl mb-8">Pensamiento analítico + Magia colaborativa</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <p class="text-sm leading-relaxed text-gray-600">
+                        Hoy me desempeño como <b>Project Manager en un Cluster de empresas</b>, un desafío que me permite combinar lo mejor de dos mundos: la estructura de mi carrera con la colaboración entre personas y empresas.
+                    </p>
+                    <p class="text-sm leading-relaxed text-gray-600">
+                        Básicamente, ayudo a que las cosas pasen. Coordino proyectos, facilito la comunicación y busco siempre esa vuelta de tuerca para que el ecosistema funcione mejor.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS TABLE (MOVIDA ARRIBA DE LOS PROYECTOS) -->
+    <section class="p-6 md:p-12 max-w-4xl mx-auto">
+        <h2 class="text-center text-3xl mb-12">Formación & Competencias</h2>
+        <div class="border-t border-b border-brown-custom py-8">
+            <div class="grid grid-cols-2 py-4 border-b border-brown-custom border-opacity-20">
+                <span class="text-tiny">Académica</span>
+                <span class="text-sm font-bold">Ingeniería Industrial (6to Año) - UTN FRC</span>
+            </div>
+            <!-- Nueva sección de IA -->
+            <div class="grid grid-cols-2 py-4 border-b border-brown-custom border-opacity-20">
+                <span class="text-tiny">Inteligencia Artificial</span>
+                <div>
+                    <p class="text-sm font-bold">HarvardX CS50AI: Intro to AI with Python <span class="text-[10px] font-normal opacity-60">(En curso)</span></p>
+                    <p class="text-sm font-bold mt-1">Curso de Productividad con IA</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 py-4 border-b border-brown-custom border-opacity-20">
+                <span class="text-tiny">Metodologías</span>
+                <span class="text-sm font-bold">SCRUM / KANBAN / LEAN</span>
+            </div>
+            <div class="grid grid-cols-2 py-4 border-b border-brown-custom border-opacity-20">
+                <span class="text-tiny">Técnica</span>
+                <span class="text-sm font-bold">Técnica Electromecánica</span>
+            </div>
+            <div class="grid grid-cols-2 py-4">
+                <span class="text-tiny">Idiomas</span>
+                <span class="text-sm font-bold">Italiano (Nivel II Certificado)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROYECTO FARO / CLUSTER -->
+    <section class="bg-olive-custom p-6 md:p-12">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-tiny mb-4">Impacto & Coordinación</p>
+            <h2 class="text-5xl md:text-7xl mb-12">CLUSTER DE EMPRESAS:<br>PROJECT MANAGER</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white card-rounded p-8 flex flex-col justify-between h-64 hover:bg-pink-50 transition-colors">
+                    <div>
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="text-pink-500 bg-pink-100 p-3 rounded-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-xl">Gestión de<br>Proyectos</h3>
+                        </div>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-widest opacity-60 font-bold">Ejecución y encuentros mensuales</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white card-rounded p-8 flex flex-col justify-between h-64 hover:bg-olive-100 transition-colors">
+                    <div>
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="text-olive-700 bg-olive-custom p-3 rounded-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-xl">Análisis &<br>Estrategia</h3>
+                        </div>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-widest opacity-60 font-bold">Bases de datos e indicadores</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white card-rounded p-8 flex flex-col justify-between h-64 hover:bg-yellow-50 transition-colors">
+                    <div>
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="text-yellow-600 bg-yellow-100 p-3 rounded-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-xl">Vinculación<br>Corporativa</h3>
+                        </div>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-widest opacity-60 font-bold">Espacios de articulación, eventos y visitas (ej: Parque Ind. San Francisco)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANCO ROELA -->
+    <section class="p-6 md:p-12">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-brown-custom text-white card-rounded p-12 flex flex-col justify-center">
+                <p class="text-tiny text-olive-300 mb-4">Experiencia Comercial</p>
+                <h2 class="text-4xl mb-6">BANCO ROELA</h2>
+                <p class="text-sm opacity-90 leading-relaxed font-light">
+                    Como <strong class="font-bold text-pink-200">Ejecutiva de Cuenta</strong>, me profesionalicé en ventas y gestión comercial B2B. Mantuve reuniones constantes con empresarios y representé al banco en eventos corporativos y viajes de negocios.
+                </p>
+            </div>
+            <div class="bg-pink-custom card-rounded p-12 flex items-center">
+                <ul class="space-y-6">
+                    <li class="flex items-start gap-4">
+                        <span class="text-2xl mt-1">→</span>
+                        <div>
+                            <p class="font-bold text-lg">Gestión de Ventas B2B</p>
+                            <p class="text-[10px] uppercase tracking-widest opacity-80 mt-1">Capacitaciones y negociaciones</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <span class="text-2xl mt-1">→</span>
+                        <div>
+                            <p class="font-bold text-lg">Relaciones Públicas</p>
+                            <p class="text-[10px] uppercase tracking-widest opacity-80 mt-1">Eventos y Viajes (ej: Tucumán)</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CONTACTO -->
+    <footer id="contacto" class="p-6 md:p-12 mb-20">
+        <div class="max-w-6xl mx-auto bg-white card-rounded p-12 shadow-xl text-center">
+            <h2 class="text-4xl md:text-6xl mb-6">PREPARÁ EL CAFÉ O MATE Y HABLEMOS</h2>
+            <p class="text-sm tracking-wider mb-8 opacity-80">
+                <a href="mailto:Iaravicentinitrabajo@gmail.com" class="hover:underline hover:text-pink-500 transition-colors">Iaravicentinitrabajo@gmail.com</a> | Córdoba, Argentina
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="https://www.linkedin.com/in/iara-vicentini-366246286?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="bg-olive-custom text-brown-custom btn-pill text-tiny font-bold">LinkedIn</a>
+                <a href="https://www.instagram.com/vicentiniiara.profesional?igsh=ZWt4Ymx2OW16b2g=" target="_blank" class="bg-pink-custom text-brown-custom btn-pill text-tiny font-bold">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI ASSISTANT CHATBOT -->
+    <div id="chat-widget">
+        <!-- Botón flotante -->
+        <button id="chat-btn" class="bg-brown-custom text-white rounded-full p-4 shadow-2xl flex items-center gap-3 hover:scale-105 transition-transform" onclick="toggleChat()">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pink-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+            <span class="font-bold text-sm hidden md:block tracking-wide">Pregúntale a mi IA</span>
+        </button>
+
+        <!-- Ventana Modal -->
+        <div id="chat-modal" class="absolute bottom-20 right-0">
+            <!-- Header -->
+            <div class="bg-pink-custom p-4 flex justify-between items-center border-b border-pink-300">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center font-bold text-brown-custom">IA</div>
+                    <div>
+                        <h4 class="font-bold text-brown-custom text-sm">Asistente de Iara</h4>
+                        <p class="text-[10px] text-brown-custom opacity-70">Desarrollado con Gemini</p>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-brown-custom hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Messages Box -->
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto bg-white flex flex-col">
+                <div class="chat-message chat-bot">
+                    ¡Hola! 👋 Soy el asistente virtual de Iara. ¿Tienes alguna pregunta sobre su perfil, estudios o experiencia?
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-4 border-t border-gray-100 bg-gray-50 flex gap-2">
+                <input type="text" id="chat-input" placeholder="Pregunta algo..." class="flex-1 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-pink-400" onkeypress="if(event.key === 'Enter') sendMessage()">
+                <button onclick="sendMessage()" class="bg-olive-custom text-brown-custom rounded-full p-2 hover:bg-olive-600 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT DEL CHATBOT -->
+    <script>
+        const apiKey = "";
+        const chatModal = document.getElementById('chat-modal');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+
+        function toggleChat() {
+            if (chatModal.style.display === 'flex') {
+                chatModal.style.display = 'none';
+            } else {
+                chatModal.style.display = 'flex';
+                setTimeout(() => chatInput.focus(), 100);
+            }
+        }
+
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('chat-message', sender === 'user' ? 'chat-user' : 'chat-bot');
+            
+            if (text === 'Pensando...') {
+                msgDiv.innerHTML = '<span class="typing-indicator"></span><span class="typing-indicator"></span><span class="typing-indicator"></span>';
+                msgDiv.id = 'typing-indicator';
+            } else {
+                msgDiv.textContent = text;
+            }
+
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return msgDiv.id;
+        }
+
+        async function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            // 1. Add user message to UI and clear input
+            appendMessage(text, 'user');
+            chatInput.value = '';
+
+            // 2. Add loading indicator for the bot
+            const loadingId = appendMessage('Pensando...', 'bot');
+
+            try {
+                // System instructions to guide the AI's persona
+                const systemPrompt = `
+                Actúa como el asistente virtual del portafolio de Iara Vicentini. 
+                Eres amigable, profesional y conciso.
+                Información sobre Iara:
+                - Perfil: Ingeniería Industrial & Estrategia Circular. Le apasiona conectar los puntos.
+                - Trabajo actual: Project Manager en un Cluster de empresas. Trabaja con distintas empresas ejecutando proyectos, organizando encuentros mensuales, analizando bases de datos e indicadores, y vinculando/coordinando reuniones. Participa activamente en espacios de articulación, asiste a eventos y realiza viajes estratégicos a polos productivos (ej: Parque Industrial de San Francisco).
+                - Experiencia previa: BANCO ROELA. Fue Ejecutiva de Cuenta, se profesionalizó en ventas, tuvo trato directo en reuniones con empresarios, asistió a eventos y realizó viajes de negocios (ej: Tucumán).
+                - Educación: Ingeniería Industrial (6to Año) en UTN FRC.
+                - Inteligencia Artificial: Estudiando HarvardX CS50AI y realizó un curso de Productividad con IA.
+                - Habilidades: SCRUM, KANBAN, LEAN, Técnica Electromecánica, Italiano (Nivel II).
+                - Contacto: iaravicentinitrabajo@gmail.com (351 788 1304), está en Córdoba, Argentina.
+                
+                Responde a las preguntas del usuario basándote ÚNICAMENTE en esta información. Si te preguntan algo fuera de este contexto, di amablemente que no tienes esa información y sugiere que le escriban a Iara. Mantén las respuestas en 1 o 2 párrafos cortos.
+                `;
+
+                // Canvas provides the API key automatically when left empty
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: text }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+
+                const data = await response.json();
+                
+                // Remove typing indicator
+                const typingEl = document.getElementById('typing-indicator');
+                if(typingEl) typingEl.remove();
+
+                if (data.candidates && data.candidates.length > 0) {
+                    const botResponse = data.candidates[0].content.parts[0].text;
+                    appendMessage(botResponse, 'bot');
+                } else {
+                    throw new Error('No valid response from API');
+                }
+
+            } catch (error) {
+                console.error("Error communicating with Gemini:", error);
+                const typingEl = document.getElementById('typing-indicator');
+                if(typingEl) typingEl.remove();
+                appendMessage("Ups, tuve un pequeño problema de conexión. ¿Puedes intentar preguntar de nuevo o contactar a Iara directamente al WhatsApp?", 'bot');
+            }
+        }
+    </script>
+</body>
+</html>
